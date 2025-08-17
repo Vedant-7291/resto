@@ -1,0 +1,95 @@
+import React from 'react'
+import { useGsap } from '../hooks/useGsap'
+import { gsap } from 'gsap'
+
+const Services = () => {
+  const services = [
+    {
+      title: "Web Development",
+      description: "Custom websites built for performance and user experience."
+    },
+    {
+      title: "Mobile Apps",
+      description: "Native and cross-platform mobile applications."
+    },
+    {
+      title: "UI/UX Design",
+      description: "Beautiful interfaces that enhance user engagement."
+    },
+    {
+      title: "Cloud Solutions",
+      description: "Scalable cloud infrastructure for your business."
+    }
+  ]
+
+  const sectionRef = useGsap((gsap, el) => {
+    // Service text animation
+    gsap.from(el.querySelector('.service-text'), {
+      y: 50,
+      opacity: 0,
+      duration: 0.8,
+      ease: 'power2.out'
+    })
+
+    // Service image animation
+    gsap.from(el.querySelector('.service-image'), {
+      y: 50,
+      opacity: 0,
+      duration: 0.8,
+      ease: 'power2.out',
+      delay: 0.2
+    })
+    
+    // Service items animation
+    gsap.from(el.querySelectorAll('.service-item'), {
+      opacity: 0,
+      y: 30,
+      stagger: 0.1,
+      duration: 0.6,
+      scrollTrigger: {
+        trigger: el.querySelector('.service-items'),
+        start: 'top 80%',
+        toggleActions: 'play none none none'
+      }
+    })
+  })
+
+  return (
+    <section ref={sectionRef} className="py-20 px-6 bg-black">
+      <div className="max-w-7xl mx-auto">
+        <div className="grid md:grid-cols-2 gap-12 items-center mb-16">
+          <div className="service-text">
+            <h2 className="text-4xl md:text-5xl font-bold mb-6">
+              Our <span className="text-primary-purple">Services</span>
+            </h2>
+            <p className="text-gray-300 mb-8 text-lg leading-relaxed">
+              We offer a comprehensive suite of services designed to elevate your digital presence and streamline your operations.
+            </p>
+          </div>
+          <div className="service-image">
+            <img 
+              src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?q=80&w=2070&auto=format&fit=crop" 
+              alt="Services" 
+              className="rounded-xl shadow-2xl border border-gray-800 w-full h-auto"
+            />
+          </div>
+        </div>
+        
+        <div className="service-items grid md:grid-cols-2 lg:grid-cols-4 gap-6">
+          {services.map((service, index) => (
+            <div 
+              key={index} 
+              className="service-item bg-gray-800 p-6 rounded-xl border border-gray-700 hover:border-primary-purple transition-colors"
+            >
+              <div className="text-primary-purple text-2xl mb-4">0{index + 1}</div>
+              <h3 className="text-xl font-bold mb-2">{service.title}</h3>
+              <p className="text-gray-400">{service.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
+}
+
+export default Services
